@@ -1,0 +1,2 @@
+/* 成長步驟按鈕版面 */
+.growth-step{font:inherit;color:#f0ead4;cursor:pointer;min-height:66px;padding:9px 5px;border:1px solid #718066;border-radius:3px;background:#40553e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px}.growth-step:hover{background:#50674b;transform:translateY(-3px)}.growth-step.active{background:#d9903d;border-color:#f4d38b;box-shadow:0 5px 0 #a96734;transform:translateY(-4px)}.growth-step.active b,.growth-step.active span{color:#fffdf0}

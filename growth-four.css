@@ -1,0 +1,5 @@
+/* 成長旅程改為第 1～4 階段 */
+.growth-steps{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}.growth-steps div{min-height:58px;padding:8px 7px;border:1px solid #718066;border-radius:3px;background:#40553e;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px}.growth-steps b{font-size:20px;line-height:1;color:#f0c36f}.growth-steps span{font-size:10px;white-space:nowrap;color:#f0ead4}
+.story{grid-template-columns:100px minmax(0,1fr) minmax(460px,1.15fr);align-items:start}.story-content{min-width:0}.growth-card{grid-column:2/-1;width:100%;min-width:0;margin-top:34px}.growth-steps{width:100%;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:12px}.growth-steps div{width:100%;min-width:0;min-height:66px;padding:9px 5px}.growth-steps span{font-size:11px}
+@media(max-width:900px){.story{grid-template-columns:80px minmax(0,1fr) 390px}.growth-steps{gap:6px}}
+@media(max-width:800px){.story{grid-template-columns:1fr}.growth-card{grid-column:1;width:100%;margin-top:24px}}@media(max-width:520px){.growth-steps{grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:8px}}
