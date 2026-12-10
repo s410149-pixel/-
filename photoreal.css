@@ -1,0 +1,20 @@
+/* Real-photo presentation for food, merchandise, and cooking scenes. */
+.product-visual{isolation:isolate}
+.product-photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.product-visual .pill{z-index:2}
+.photo-disclaimer{position:absolute;z-index:2;right:8px;bottom:8px;padding:3px 7px;background:#273026c9;color:#fff8e8;font-size:8px;letter-spacing:.06em}
+.merch-art-photo{display:block;background:#e9e0d0}
+.merch-art-photo::before{display:none}
+.merch-art-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.merch-art-photo .merch-art-tag{z-index:2;left:8px;bottom:8px;padding:4px 8px;background:#273026c9;color:#fff8e8;font-size:8px;letter-spacing:.08em}
+.recipe-image{isolation:isolate}
+.recipe-image::before{display:none}
+.recipe-image::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(0deg,#1b241c42,transparent 45%)}
+.recipe-photo{position:absolute;z-index:0;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%}
+.recipe-badge{z-index:2;box-shadow:0 6px 18px #27302635}
+.soup-video{background-image:linear-gradient(0deg,#172017c9 0%,#17201745 42%,#17201708 100%),url("assets/20261210_倭瓜濃湯料理情境照.png");background-position:center,center 52%;background-size:cover,cover;background-repeat:no-repeat}
+.soup-video::before,.soup-video::after{display:none}
+.soup-video .soup-pot,.soup-video .soup-steam,.soup-video .soup-cube,.soup-video .soup-spark{display:none}
+.soup-video .video-copy,.soup-video .play-button,.soup-video .video-progress,.soup-video .video-step{z-index:5}
+.soup-video .video-copy{text-shadow:0 2px 12px #1118}
+@media(max-width:800px){.product-photo{object-position:center 55%}.recipe-photo{object-position:center 50%}}

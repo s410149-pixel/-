@@ -41,18 +41,14 @@ document.querySelectorAll('.recipe-tags button').forEach((button) => {
     document.querySelectorAll('.recipe-tags button').forEach((item) => item.classList.remove('active'));
     button.classList.add('active');
     const visual = document.querySelector('#recipeVisual');
-    const bowl = document.querySelector('#recipeBowl');
     const badge = document.querySelector('#recipeBadge');
     const recipe = button.dataset.recipe;
     visual.className = `recipe-image recipe-visual-${recipe}`;
     if (recipe === 'slow') {
-      bowl.innerHTML = '慢火<br /><strong>燉煮</strong>';
       badge.innerHTML = '30<br /><small>MIN</small>';
     } else if (recipe === 'onepot') {
-      bowl.innerHTML = '一鍋<br /><strong>到底</strong>';
       badge.innerHTML = '1<br /><small>POT</small>';
     } else {
-      bowl.innerHTML = '倭瓜<br /><strong>濃湯</strong>';
       badge.innerHTML = '15<br /><small>MIN</small>';
     }
   });
