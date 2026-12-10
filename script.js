@@ -9,6 +9,12 @@ function showToast(message) {
   showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 2400);
 }
 
+const subscribeResult = new URLSearchParams(window.location.search).get('subscribe');
+if (subscribeResult === 'success') {
+  showToast('訂閱已送出，請查看信箱中的確認信（也可檢查垃圾郵件）。');
+  window.history.replaceState({}, document.title, `${window.location.pathname}#newsletter`);
+}
+
 document.querySelectorAll('.add-button').forEach((button) => {
   button.addEventListener('click', () => {
     cart.push(button.dataset.product);
@@ -28,12 +34,6 @@ document.querySelector('#traceForm').addEventListener('submit', (event) => {
   result.textContent = input.value.trim()
     ? `已找到批號 ${input.value.trim()}：本季倭瓜，採收於 2026 年 10 月，安心檢驗合格。`
     : '請先輸入箱上的批號。';
-});
-
-document.querySelector('#newsletterForm').addEventListener('submit', (event) => {
-  event.preventDefault();
-  showToast('訂閱成功，下一封旬味消息很快會到！');
-  event.target.reset();
 });
 
 document.querySelectorAll('.recipe-tags button').forEach((button) => {

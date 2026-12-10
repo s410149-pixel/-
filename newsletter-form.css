@@ -1,0 +1,4 @@
+.newsletter>div{max-width:560px}
+.newsletter-privacy{display:block;max-width:460px;margin-top:10px;color:#fff4dc;font-size:10px;line-height:1.7}
+.newsletter form{position:relative}
+@media(max-width:800px){.newsletter-privacy{max-width:600px}}

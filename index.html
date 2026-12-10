@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="growth-interactions.css" />
   <link rel="stylesheet" href="growth-buttons.css" />
   <link rel="stylesheet" href="autumn-farm.css" />
+  <link rel="stylesheet" href="newsletter-form.css" />
 </head>
 <body>
   <div class="announcement">本季旬農箱開放預訂中　·　一起把陽光帶回家</div>
@@ -90,7 +91,7 @@
 
     <section id="trace" class="trace section-wrap"><div class="trace-copy"><p class="eyebrow">FROM FIELD TO TABLE</p><h2>每一箱，都有<br /><em>自己的故事。</em></h2><p>輸入箱上的批號，查看這顆倭瓜何時採收、經過哪些安心檢驗，還有它從哪一塊田來。</p><form id="traceForm" class="trace-form"><input id="traceInput" aria-label="輸入批號" placeholder="輸入倭瓜箱批號，例如 WS-2026-001" /><button type="submit">查詢履歷</button></form><p class="trace-result" id="traceResult"></p></div><div class="trace-stamp"><div class="stamp-ring">安心<br /><strong>可追溯</strong><br />SINCE 2026</div></div></section>
 
-    <section class="newsletter"><div><p class="eyebrow">A LITTLE NOTE FROM THE FARM</p><h2>把田裡的消息，寄到你的餐桌。</h2></div><form id="newsletterForm"><input type="email" aria-label="電子信箱" placeholder="你的電子信箱" required /><button type="submit">訂閱旬味消息　→</button></form></section>
+    <section class="newsletter" id="newsletter"><div><p class="eyebrow">A LITTLE NOTE FROM THE FARM</p><h2>把田裡的消息，寄到你的餐桌。</h2><small class="newsletter-privacy">填寫 Email 後，會收到訂閱確認信。表單資料由 FormSubmit 處理。</small></div><form id="newsletterForm" action="https://formsubmit.co/s410141@ppsh.ptc.edu.tw" method="POST"><input type="hidden" name="_subject" value="瓜田慢慢｜旬味訂閱確認" /><input type="hidden" name="_autoresponse" value="你好，謝謝你訂閱瓜田慢慢的旬味消息！我們已收到你的電子郵箱，之後會把當季倭瓜與田間消息寄給你。祝你有美好的一天。" /><input type="hidden" name="_next" value="https://s410149-pixel.github.io/-/?subscribe=success#newsletter" /><input type="email" name="email" aria-label="電子信箱" autocomplete="email" placeholder="你的電子信箱" required /><button type="submit">訂閱旬味消息　→</button></form></section>
   </main>
   <footer class="footer"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span><strong>倭瓜屁股熱熱的</strong><small>WINTER SQUASH</small></span></div><p>每一口，都是陽光與土地的真心溫柔。</p><div class="footer-links"><a href="#story">品牌故事</a><a href="#shop">線上商店</a><a href="#trace">聯絡我們</a></div><small>© 2026 倭瓜屁股熱熱的 · 208班 10號、15號、8號</small></footer>
   <div class="toast" id="toast" role="status"></div>
