@@ -1,0 +1,58 @@
+.farm-scene-frame{min-height:430px;isolation:isolate}
+.farm-scene{position:absolute;inset:0;overflow:hidden;background:#6d8058;cursor:grab;touch-action:pan-y;user-select:none}
+.farm-scene.is-panning{cursor:grabbing}
+.farm-world{position:absolute;inset:0;transform:translate3d(0,0,0) scale(1);transform-origin:center;transition:transform .28s ease;will-change:transform}
+.farm-scene.is-panning .farm-world{transition:none}
+.farm-world>img{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 62%;pointer-events:none;user-select:none}
+.farm-world::after{content:"";position:absolute;inset:35% 0 0;pointer-events:none;background:linear-gradient(180deg,transparent 35%,#18241740)}
+.farm-scene-hud{position:absolute;z-index:8;inset:13px 13px auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
+.farm-scene-hud p{max-width:280px;margin:0;padding:8px 11px;border:1px solid #ffffff65;background:#273026c9;color:#fff9ed;font-size:10px;line-height:1.55;backdrop-filter:blur(8px)}
+.farm-scene-controls{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #ffffff65;background:#273026c9;color:#fff9ed;backdrop-filter:blur(8px);pointer-events:auto}
+.farm-scene-controls button{min-width:29px;height:28px;border:0;background:transparent;color:inherit;cursor:pointer;font-weight:700}
+.farm-scene-controls button:hover,.farm-scene-controls button:focus-visible{background:#e8c174;color:#273026;outline:none}
+.farm-scene-controls output{min-width:38px;text-align:center;font-size:9px}
+.farm-scene-controls #farmResetView{padding:0 8px;border-left:1px solid #ffffff45;font-size:9px;font-weight:500}
+.harvest-fruit{position:absolute;z-index:4;display:grid;justify-items:center;align-content:start;gap:2px;width:76px;height:88px;margin:-38px 0 0 -38px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0);transition:transform .22s ease,filter .2s;filter:drop-shadow(0 5px 6px #18241755)}
+.harvest-fruit:hover,.harvest-fruit:focus-visible{z-index:7;filter:drop-shadow(0 8px 8px #18241766);outline:none}
+.harvest-fruit:focus-visible .squash-orb{outline:3px solid #fff8df;outline-offset:3px}
+.harvest-fruit.is-dragging{z-index:12;cursor:grabbing;transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0) scale(1.12);transition:none}
+.fruit-one{left:62%;top:78%}.fruit-two{left:76%;top:76%}.fruit-three{left:88%;top:81%}
+.squash-orb{position:relative;display:block;width:49px;height:43px;border:1px solid #33442b;border-radius:48% 52% 47% 49%;background:repeating-linear-gradient(90deg,#ffffff00 0 8px,#31472b44 8px 11px),radial-gradient(ellipse at 35% 24%,#a3b07a,#667a4d 59%,#39472e 100%);box-shadow:inset -5px -4px 0 #1d2b1f35,inset 4px 3px 5px #ffffff35,0 5px 8px #17211966}
+.squash-orb::before{content:"";position:absolute;left:calc(50% - 3px);top:-8px;width:7px;height:12px;border-radius:2px 5px 2px 3px;background:#735332;transform:rotate(12deg)}
+.squash-orb::after{content:"";position:absolute;inset:2px 14px;border-inline:1px solid #dce4b322;border-radius:50%}
+.squash-orb.squash-gold{background:repeating-linear-gradient(90deg,#ffffff00 0 8px,#9b5e2544 8px 11px),radial-gradient(ellipse at 35% 24%,#f4cd75,#d8903a 59%,#a85b2d 100%);border-color:#97582d}
+.fruit-price{padding:2px 5px;border:1px solid #fff8dfaa;border-radius:12px;background:#273026d9;color:#fff9ed;font-size:8px;line-height:1.35;white-space:nowrap;opacity:.9}
+.harvest-basket{position:absolute;z-index:6;left:17px;bottom:16px;display:flex;align-items:center;gap:9px;min-width:147px;padding:8px 12px;border:1px solid #ffe4a0;background:#354632e8;color:#fff9ed;text-align:left;cursor:pointer;box-shadow:0 8px 18px #18241744;backdrop-filter:blur(6px);transition:transform .2s,background .2s}
+.harvest-basket:hover,.harvest-basket.is-target{transform:translateY(-3px) scale(1.04);background:#526448}
+.basket-icon{font-size:26px;line-height:1}
+.basket-copy strong,.basket-copy small{display:block}
+.basket-copy strong{font-family:var(--serif);font-size:12px}
+.basket-copy small{margin-top:1px;color:#e6eadc;font-size:8px}
+.basket-copy b{color:#f3cd79}
+.farm-photo-caption{z-index:9;pointer-events:none}
+.farm-action-links{display:flex;flex-wrap:wrap;gap:8px}
+.farm-link-secondary{border:1px solid #e8c174;background:transparent;color:#f4dfb0}
+.farm-link-secondary:hover{background:#f4d995;color:#354632}
+.farm-field-note{font-size:9px}
+.cart-dialog{width:min(540px,calc(100vw - 28px));max-width:none;max-height:min(82vh,760px);padding:0;border:1px solid #d9dfd1;background:var(--paper);color:var(--ink);box-shadow:0 25px 80px #17211955}
+.cart-dialog::backdrop{background:#1e2b20b8;backdrop-filter:blur(4px)}
+.cart-dialog-card{position:relative;padding:36px clamp(20px,5vw,42px) 30px}
+.cart-dialog-card>.eyebrow{margin-bottom:8px}
+.cart-dialog-card h2{margin-bottom:22px;color:var(--green-dark);font-size:32px}
+.cart-items{display:grid;gap:10px;max-height:38vh;overflow:auto}
+.cart-empty{padding:23px 14px;border:1px dashed var(--line);color:#778073;text-align:center;font-size:13px}
+.cart-line{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);background:#faf8f1}
+.cart-line-title{display:block;color:var(--green-dark);font-family:var(--serif);font-size:14px;font-weight:700}
+.cart-line-price{display:block;margin-top:3px;color:#8a917f;font-size:10px}
+.cart-line-controls{display:flex;align-items:center;gap:7px}
+.cart-line-controls button{width:28px;height:28px;border:1px solid var(--line);background:#fffdf8;color:var(--green-dark);cursor:pointer}
+.cart-line-controls button:hover{border-color:var(--green);background:#e6eadc}
+.cart-line-controls .cart-remove{width:auto;border:0;background:transparent;color:#9a5e38;font-size:10px}
+.cart-summary{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:15px;border-top:1px solid var(--line);font-size:13px}
+.cart-summary strong{color:var(--green-dark);font-family:var(--serif);font-size:21px}
+.cart-feedback{min-height:38px;margin:10px 0;color:#818879;font-size:10px;line-height:1.6}
+.cart-checkout{width:100%;padding:12px;border:0;background:var(--green-dark);color:#fff;cursor:pointer;font-size:12px;letter-spacing:.06em}
+.cart-checkout:hover{background:var(--gold)}
+@media(max-width:800px){.farm-scene-frame{min-height:320px}.farm-scene-hud{inset:9px 9px auto}.farm-scene-hud p{max-width:175px;font-size:9px}.farm-scene-controls{gap:1px}.farm-scene-controls button{min-width:27px}.farm-scene-controls #farmResetView{padding:0 5px}.harvest-basket{left:10px;bottom:10px;min-width:130px;padding:7px 9px}.farm-action-links{gap:7px}}
+@media(max-width:480px){.farm-scene-frame{min-height:270px}.farm-scene-hud{display:block}.farm-scene-hud p{max-width:calc(100% - 150px);min-height:38px}.farm-scene-controls{position:absolute;right:0;top:0}.farm-scene-controls #farmResetView{display:none}.harvest-fruit{width:65px;height:73px;margin:-32px 0 0 -32px}.squash-orb{width:42px;height:37px}.fruit-one{left:62%;top:76%}.fruit-two{left:76%;top:75%}.fruit-three{left:88%;top:79%}.fruit-price{font-size:7px}.harvest-basket{min-width:116px}.basket-icon{font-size:23px}.cart-dialog-card{padding-top:30px}.cart-dialog-card h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.farm-world,.harvest-fruit,.harvest-basket{transition:none}}

@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="growth-interactions.css" />
   <link rel="stylesheet" href="growth-buttons.css" />
   <link rel="stylesheet" href="autumn-farm.css" />
+  <link rel="stylesheet" href="farm-interaction.css" />
   <link rel="stylesheet" href="newsletter-form.css" />
   <link rel="stylesheet" href="merch.css" />
   <link rel="stylesheet" href="photoreal.css" />
@@ -28,7 +29,7 @@
   <div class="announcement">本季旬農箱開放預訂中　·　一起把陽光帶回家</div>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="倭瓜屁股熱熱的首頁">
-      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path fill="#354632" d="M24 8c-3 0-5.2 2.4-6.7 4.9C12.7 14.5 10 19 10 25.2 10 34.4 16 41 24 41s14-6.6 14-15.8c0-6.2-2.7-10.7-7.3-12.3C29.2 10.4 27 8 24 8Z"/><path fill="#71885a" d="M22.5 10.4C21.2 6 25.1 2.9 31 4c-1.3 4-4.1 6.1-8.5 6.4Z"/><ellipse cx="24" cy="26" rx="9.2" ry="11.1" fill="#fff8e9"/><circle cx="21" cy="23.4" r="1.25" fill="#273026"/><circle cx="27" cy="23.4" r="1.25" fill="#273026"/><path fill="#d9903d" d="m24 25 3 2.3-3 2.2-3-2.2Z"/><ellipse cx="18.5" cy="39" rx="4" ry="2" fill="#d9903d"/><ellipse cx="29.5" cy="39" rx="4" ry="2" fill="#d9903d"/></svg></span>
       <span><strong>倭瓜屁股熱熱的</strong><small>WINTER SQUASH</small></span>
     </a>
     <nav class="nav" aria-label="主要導覽">
@@ -57,17 +58,33 @@
     <section class="ticker"><div>友善耕作</div><span>✦</span><div>產地直送</div><span>✦</span><div>安心檢驗</div><span>✦</span><div>當季鮮採</div><span>✦</span><div>友善耕作</div></section>
 
     <section class="autumn-farm" aria-labelledby="autumnFarmTitle">
-      <div class="autumn-farm-photo">
-        <img src="assets/20261210_秋季倭瓜農場.png" alt="以原牧場照片為構圖靈感生成的秋季倭瓜田情境圖，藤蔓間結滿成熟倭瓜" />
-        <span class="farm-photo-caption">秋季倭瓜田・豐收情境</span>
+      <div class="autumn-farm-photo farm-scene-frame">
+        <div class="farm-scene" id="farmScene" aria-label="可拖曳與縮放的秋季倭瓜農場互動畫面">
+          <div class="farm-world" id="farmWorld">
+            <img src="assets/20261210_秋季倭瓜農場.png" alt="秋日陽光下的倭瓜田、農舍與成熟倭瓜" draggable="false" />
+            <button class="harvest-fruit fruit-one" type="button" data-harvest-fruit data-product="栗子倭瓜・單顆" aria-label="拖曳或點擊採收栗子倭瓜，售價 220 元"><span class="squash-orb" aria-hidden="true"></span><span class="fruit-price">NT$ 220</span></button>
+            <button class="harvest-fruit fruit-two" type="button" data-harvest-fruit data-product="金黃倭瓜・甜熟箱" aria-label="拖曳或點擊採收金黃倭瓜甜熟箱，售價 680 元"><span class="squash-orb squash-gold" aria-hidden="true"></span><span class="fruit-price">NT$ 680</span></button>
+            <button class="harvest-fruit fruit-three" type="button" data-harvest-fruit data-product="栗子倭瓜・單顆" aria-label="拖曳或點擊採收栗子倭瓜，售價 220 元"><span class="squash-orb" aria-hidden="true"></span><span class="fruit-price">NT$ 220</span></button>
+            <button class="harvest-basket" id="harvestBasket" type="button" aria-label="查看採收籃與購物車">
+              <span class="basket-icon" aria-hidden="true">🧺</span><span class="basket-copy"><strong>採收籃</strong><small><b id="harvestCount">0</b> 顆・點我看購物車</small></span>
+            </button>
+          </div>
+          <div class="farm-scene-hud">
+            <p id="farmStatus" role="status" aria-live="polite">拖曳畫面瀏覽農場；把倭瓜拖進採收籃，或點擊直接採收。</p>
+            <div class="farm-scene-controls" aria-label="農場視角控制">
+              <button id="farmZoomOut" type="button" aria-label="縮小農場">−</button><output id="farmZoomValue">100%</output><button id="farmZoomIn" type="button" aria-label="放大農場">＋</button><button id="farmResetView" type="button">重設視角</button>
+            </div>
+          </div>
+        </div>
+        <span class="farm-photo-caption">可縮放瀏覽・拖曳採收</span>
       </div>
       <div class="autumn-farm-copy">
-        <p class="autumn-farm-kicker">AUTUMN HARVEST <span>✦</span> FROM OUR FARM</p>
-        <h2 id="autumnFarmTitle">秋天熟成的甜，<br /><em>從瓜田開始。</em></h2>
-        <p>在陽光與藤蔓之間，讓倭瓜慢慢長成。等到恰好的時節採收、熟成，把土地的溫柔滋味，帶回家好好煮一餐。</p>
-        <div class="farm-values"><span>當季熟成</span><span>友善耕作</span><span>產地直送</span></div>
-        <a class="farm-link" href="#shop">挑選本季倭瓜 <span>↗</span></a>
-        <span class="farm-field-note">田間手記　／　把每一季的好好收藏</span>
+        <p class="autumn-farm-kicker">EXPLORE & HARVEST <span>✦</span> FROM OUR FARM</p>
+        <h2 id="autumnFarmTitle">走進瓜田，<br /><em>親手收成。</em></h2>
+        <p>拖曳或點選田裡成熟的倭瓜，把它放進採收籃；也可以放大、移動畫面，看看秋日農場的每個角落。採收後可直接加入購物車。</p>
+        <div class="farm-values"><span>拖曳採收</span><span>農場視角縮放</span><span>連動購物車</span></div>
+        <div class="farm-action-links"><a class="farm-link" href="#shop">選購鮮食倭瓜 <span>↗</span></a><a class="farm-link farm-link-secondary" href="#merch">逛倭瓜周邊 <span>↗</span></a></div>
+        <span class="farm-field-note">農場體驗　／　採收果實會加入購物車</span>
       </div>
     </section>
 
@@ -98,7 +115,7 @@
 
     <section id="storefront" class="storefront section-wrap" aria-labelledby="storefrontTitle">
       <div class="storefront-photo">
-        <img src="assets/20261210_倭瓜企鵝店面概念.png" alt="暖木色倭瓜農產小舖設計概念，店門口設有倭瓜企鵝迎賓雕塑" loading="lazy" />
+        <img src="assets/20261217_品牌化倭瓜企鵝店面.png" alt="倭瓜企鵝小舖品牌概念圖；木招牌展示倭瓜屁股熱熱的品牌名稱與倭瓜企鵝圓章標誌" loading="lazy" />
         <span class="storefront-photo-tag">店面設計概念圖</span>
       </div>
       <div class="storefront-copy">
@@ -114,13 +131,24 @@
 
     <section class="video-gallery section-wrap" id="videos"><div class="section-heading"><div><p class="eyebrow">WATCH & COOK</p><h2>跟著倭瓜，<em>一起動手。</em></h2></div><span class="video-note">兩款品牌互動畫面 · 點擊播放</span></div><div class="video-grid"><article class="video-card"><div class="video-screen soup-video" data-video="soup" aria-label="AI生成的倭瓜濃湯烹煮情境圖"><span class="soup-steam steam-one">⌁</span><span class="soup-steam steam-two">⌁</span><span class="soup-cube cube-one">◆</span><span class="soup-cube cube-two">◆</span><span class="soup-cube cube-three">◆</span><div class="soup-pot"><span class="soup-surface"></span><span class="soup-spoon">╱</span></div><span class="soup-spark spark-one">✦</span><span class="soup-spark spark-two">✦</span><div class="video-copy"><span class="video-kicker">COOKING VIDEO 01</span><strong>15 分鐘倭瓜濃湯</strong><small>切、煮、打，暖呼呼上桌</small></div><button class="play-button" type="button" aria-label="播放倭瓜濃湯互動畫面">▶</button><div class="video-progress"><span></span></div><div class="video-step">準備食材</div></div><div class="video-caption"><strong>倭瓜濃湯料理情境</strong><span>跟著步驟完成今天的暖心料理</span></div></article><article class="video-card"><div class="video-screen mascot-video" data-video="mascot"><span class="mascot-sun sun-one">✦</span><span class="mascot-sun sun-two">✦</span><span class="mascot-leaf leaf-one">⌁</span><span class="mascot-leaf leaf-two">⌁</span><span class="mascot-bubble">大家好！<br /><b>我是小倭瓜</b></span><img src="assets/20261022_倭瓜吉祥物.png" alt="倭瓜吉祥物介紹倭瓜" /><div class="mascot-ground"></div><div class="video-copy"><span class="video-kicker">MASCOT VIDEO 02</span><strong>嗨！我是小倭瓜</strong><small>認識一顆倭瓜的好味道</small></div><button class="play-button" type="button" aria-label="播放吉祥物介紹影音">▶</button><div class="video-progress"><span></span></div><div class="video-step">嗨，我是小倭瓜！</div></div><div class="video-caption"><strong>吉祥物介紹倭瓜影音</strong><span>認識友善耕作與倭瓜小知識</span></div></article></div></section>
 
+    <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+      <div class="cart-dialog-card">
+        <button class="modal-close" id="closeCart" type="button" aria-label="關閉購物車">×</button>
+        <p class="eyebrow">YOUR HARVEST BASKET</p><h2 id="cartTitle">我的購物車</h2>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary"><span>商品小計</span><strong id="cartTotal">NT$ 0</strong></div>
+        <p class="cart-feedback" id="cartFeedback" role="status">商品可在此調整數量。此購物車目前為網站展示功能，尚未串接付款與配送。</p>
+        <button class="cart-checkout" id="cartCheckout" type="button">查看結帳說明</button>
+      </div>
+    </dialog>
+
     <div class="recipe-modal" id="recipeModal" aria-hidden="true"><div class="recipe-modal-card"><button class="modal-close" id="closeRecipe" type="button" aria-label="關閉">×</button><p class="eyebrow">小倭瓜的濃湯課</p><h2>現在開始製作！</h2><p class="modal-intro">準備倭瓜、洋蔥、牛奶與一點點鹽，跟著 4 個步驟走。</p><div class="cook-steps"><div class="cook-step active"><b>01</b><span>切丁</span><small>倭瓜去皮切塊，洋蔥切絲。</small></div><div class="cook-step"><b>02</b><span>炒香</span><small>洋蔥炒到透明，加入倭瓜。</small></div><div class="cook-step"><b>03</b><span>煮軟</span><small>加水煮 10 分鐘，直到筷子能穿過。</small></div><div class="cook-step"><b>04</b><span>打勻</span><small>加入牛奶打成濃湯，撒鹽完成。</small></div></div><div class="cook-controls"><span id="cookTimer">00:00</span><button class="button button-dark" id="nextCookStep" type="button">下一步　→</button></div></div></div>
 
     <section id="trace" class="trace section-wrap"><div class="trace-copy"><p class="eyebrow">FROM FIELD TO TABLE</p><h2>每一箱，都有<br /><em>自己的故事。</em></h2><p>輸入箱上的批號，查看這顆倭瓜何時採收、經過哪些安心檢驗，還有它從哪一塊田來。</p><form id="traceForm" class="trace-form"><input id="traceInput" aria-label="輸入批號" placeholder="輸入倭瓜箱批號，例如 WS-2026-001" /><button type="submit">查詢履歷</button></form><p class="trace-result" id="traceResult"></p></div><div class="trace-stamp"><div class="stamp-ring">安心<br /><strong>可追溯</strong><br />SINCE 2026</div></div></section>
 
     <section class="newsletter" id="newsletter"><div><p class="eyebrow">A LITTLE NOTE FROM THE FARM</p><h2>把田裡的消息，寄到你的餐桌。</h2><small class="newsletter-privacy">填寫 Email 後，會收到訂閱確認信。表單資料由 FormSubmit 處理。</small></div><form id="newsletterForm" action="https://formsubmit.co/s410141@ppsh.ptc.edu.tw" method="POST"><input type="hidden" name="_subject" value="瓜田慢慢｜旬味訂閱確認" /><input type="hidden" name="_autoresponse" value="你好，謝謝你訂閱瓜田慢慢的旬味消息！我們已收到你的電子郵箱，之後會把當季倭瓜與田間消息寄給你。祝你有美好的一天。" /><input type="hidden" name="_next" value="https://s410149-pixel.github.io/-/?subscribe=success#newsletter" /><input type="email" name="email" aria-label="電子信箱" autocomplete="email" placeholder="你的電子信箱" required /><button type="submit">訂閱旬味消息　→</button></form></section>
   </main>
-  <footer class="footer"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span><strong>倭瓜屁股熱熱的</strong><small>WINTER SQUASH</small></span></div><p>每一口，都是陽光與土地的真心溫柔。</p><div class="footer-links"><a href="#story">品牌故事</a><a href="#shop">線上商店</a><a href="#merch">周邊商品</a><a href="#storefront">店面概念</a><a href="#trace">聯絡我們</a></div><small>© 2026 倭瓜屁股熱熱的 · 208班 10號、15號、8號</small></footer>
+  <footer class="footer"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path fill="#354632" d="M24 8c-3 0-5.2 2.4-6.7 4.9C12.7 14.5 10 19 10 25.2 10 34.4 16 41 24 41s14-6.6 14-15.8c0-6.2-2.7-10.7-7.3-12.3C29.2 10.4 27 8 24 8Z"/><path fill="#71885a" d="M22.5 10.4C21.2 6 25.1 2.9 31 4c-1.3 4-4.1 6.1-8.5 6.4Z"/><ellipse cx="24" cy="26" rx="9.2" ry="11.1" fill="#fff8e9"/><circle cx="21" cy="23.4" r="1.25" fill="#273026"/><circle cx="27" cy="23.4" r="1.25" fill="#273026"/><path fill="#d9903d" d="m24 25 3 2.3-3 2.2-3-2.2Z"/><ellipse cx="18.5" cy="39" rx="4" ry="2" fill="#d9903d"/><ellipse cx="29.5" cy="39" rx="4" ry="2" fill="#d9903d"/></svg></span><span><strong>倭瓜屁股熱熱的</strong><small>WINTER SQUASH</small></span></div><p>每一口，都是陽光與土地的真心溫柔。</p><div class="footer-links"><a href="#story">品牌故事</a><a href="#shop">線上商店</a><a href="#merch">周邊商品</a><a href="#storefront">店面概念</a><a href="#trace">聯絡我們</a></div><small>© 2026 倭瓜屁股熱熱的 · 208班 10號、15號、8號</small></footer>
   <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
 </body>
