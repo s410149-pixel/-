@@ -6,6 +6,9 @@ const catalog = new Map([
   ['倭瓜企鵝娃娃', 2000],
   ['倭瓜造型鍋子', 780],
   ['倭瓜造型盆栽', 526],
+  ['企鵝倭瓜杯墊', 500],
+  ['火紅倭瓜杯墊', 888],
+  ['倭瓜吉祥物杯墊', 999],
 ]);
 const savedCart = (() => {
   try { return JSON.parse(window.localStorage.getItem('squashFarmCart') || '{}'); }
